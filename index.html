@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valeriia Pasko - Business, Marketing &amp; Data</title>
+  <meta name="description" content="Valeriia Pasko - a business graduate with strengths in marketing and data, based in Walldorf, Germany. A creative side: painting, writing, and events." />
+
+  <meta property="og:title" content="Valeriia Pasko - Business, Marketing &amp; Data" />
+  <meta property="og:description" content="Business-minded, with strengths in marketing and data. Based in Germany - with a creative side." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/portrait.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:        #faf7f2;
+      --bg-soft:   #f1ece3;
+      --ink:       #2a2521;
+      --ink-soft:  #5c554d;
+      --line:      #e3dccf;
+      --accent:    #b8543a;
+      --accent-dk: #8f3f2c;
+      --card:      #ffffff;
+      --radius:    14px;
+      --maxw:      980px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; line-height: 1.15; margin: 0; }
+    a { color: var(--accent-dk); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250,247,242,0.85); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    nav .name { font-family: "Fraunces", serif; font-weight: 600; font-size: 18px; }
+    nav .links { display: flex; gap: 22px; font-size: 15px; }
+    nav .links a { color: var(--ink-soft); }
+    nav .links a:hover { color: var(--accent); text-decoration: none; }
+    @media (max-width: 680px) { nav .links { display: none; } }
+
+    header { padding: 84px 0 60px; }
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 28px; } }
+    .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.01em; }
+    .hero .lede { font-size: 20px; color: var(--ink-soft); margin: 20px 0 28px; max-width: 40ch; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--ink-soft); margin-bottom: 30px; }
+    .meta-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 100px; font-weight: 500; font-size: 15px; border: 1px solid var(--accent); }
+    .btn-solid { background: var(--accent); color: #fff; }
+    .btn-solid:hover { background: var(--accent-dk); text-decoration: none; }
+    .btn-ghost { color: var(--accent-dk); }
+    .btn-ghost:hover { background: var(--bg-soft); text-decoration: none; }
+
+    .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); background: var(--bg-soft); border: 1px solid var(--line); }
+
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .section-label { color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+    section h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 24px; letter-spacing: -0.01em; }
+    .prose { max-width: 62ch; color: var(--ink-soft); }
+    .prose strong { color: var(--ink); font-weight: 600; }
+
+    .focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .focus { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 24px; }
+    .card h3 { font-size: 22px; margin-bottom: 8px; }
+    .card p { color: var(--ink-soft); margin: 0 0 14px; font-size: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { font-size: 13px; padding: 4px 11px; border-radius: 100px; background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--line); }
+
+    .work-item { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 170px 1fr; gap: 22px; }
+    .work-item:last-child { border-bottom: none; }
+    @media (max-width: 680px) { .work-item { grid-template-columns: 1fr; gap: 6px; } }
+    .work-when { color: var(--ink-soft); font-size: 14px; }
+    .work-item h3 { font-size: 20px; margin-bottom: 2px; }
+    .work-where { color: var(--accent-dk); font-size: 15px; margin-bottom: 8px; }
+    .work-item p { margin: 0 0 8px; color: var(--ink-soft); font-size: 16px; }
+    .result { font-size: 15px; }
+    .result b { color: var(--ink); }
+    .cv-note { margin-top: 22px; font-size: 15px; color: var(--ink-soft); }
+
+    .beyond { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 680px) { .beyond { grid-template-columns: 1fr; } }
+    .beyond .card h3 { display: flex; align-items: center; gap: 9px; font-size: 21px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-soft); display: block; }
+    .media-note { margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+    blockquote.poem {
+      margin: 14px 0 0; padding: 18px 22px; border-left: 3px solid var(--accent);
+      background: var(--bg-soft); border-radius: 0 10px 10px 0;
+      font-family: "Fraunces", serif; font-size: 16.5px; line-height: 1.7; font-style: italic; color: var(--ink);
+      white-space: pre-line;
+    }
+    .poem-title { font-family: "Fraunces", serif; font-style: normal; font-weight: 600; display: block; margin-bottom: 8px; font-size: 15px; letter-spacing: 0.02em; }
+
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media (max-width: 680px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skills-grid h3 { font-size: 17px; font-family: "Inter", sans-serif; font-weight: 600; margin-bottom: 12px; color: var(--ink); }
+
+    footer { padding: 64px 0 48px; border-top: 1px solid var(--line); text-align: center; }
+    footer h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; }
+    footer .prose { margin: 0 auto 26px; text-align: center; }
+    .foot-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .copyright { margin-top: 40px; color: var(--ink-soft); font-size: 13px; }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#f1efe8; --bg-soft:#e7e4da; --ink:#15151a; --ink-soft:#48484f; --line:#c5c2b6; --accent:#1f2bff; --accent-dk:#1620d0; --card:#ffffff; }
+body{ font-family:"Space Mono",monospace; color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"); }
+h1,h2,h3,nav .name{ font-family:"Space Grotesk",sans-serif; }
+h1,h2{ letter-spacing:-0.01em; }
+
+nav{ background:rgba(241,239,232,0.92); border-bottom:2px solid var(--ink); }
+nav .links a{ font-family:"Space Mono",monospace; text-transform:uppercase; font-size:12px; letter-spacing:.05em; }
+
+header{ padding:40px 0 56px; }
+.hero{ position:relative; background:var(--accent); color:#fff; padding:34px 34px; border:2px solid var(--ink); box-shadow:10px 10px 0 var(--ink); }
+.hero .eyebrow{ color:#fff; letter-spacing:.18em; }
+.hero h1{ color:#fff; font-weight:700; font-size:clamp(46px,6.6vw,82px); line-height:.92; }
+.hero .lede{ color:#fff; font-family:"Space Mono",monospace; }
+.meta-row{ color:#fff; font-family:"Space Mono",monospace; }
+.cta .btn{ border-radius:0; font-family:"Space Mono",monospace; text-transform:uppercase; letter-spacing:.05em; }
+.cta .btn-solid{ background:#fff; color:var(--accent); border-color:#fff; }
+.cta .btn-ghost{ color:#fff; border-color:#fff; }
+.cta .btn-ghost:hover{ background:rgba(255,255,255,.14); text-decoration:none; }
+.portrait{ border-radius:0; border:2px solid #fff; }
+
+section{ border-top:2px dashed var(--line); }
+.section-label{ display:inline-block; color:var(--accent); font-family:"Space Mono",monospace;
+  border:2.5px solid var(--accent); border-radius:50%; padding:5px 18px; transform:rotate(-1.5deg); letter-spacing:.1em; }
+section h2{ font-weight:700; }
+
+.card{ background:var(--card); border:2px solid var(--ink); border-radius:0; }
+.beyond .card{ box-shadow:6px 6px 0 rgba(21,21,26,.14); }
+.card h3{ text-transform:uppercase; }
+.tag{ background:#fff; border:1.5px solid var(--ink); border-radius:0; font-family:"Space Mono",monospace; font-size:12px; }
+
+.work-item{ border-bottom:2px dashed var(--line); }
+.work-item h3{ text-transform:uppercase; font-size:18px; }
+.work-where, .work-when, .result, .cv-note{ font-family:"Space Mono",monospace; }
+.work-where{ color:var(--accent-dk); }
+
+.skills-grid h3{ font-family:"Space Grotesk",sans-serif; text-transform:uppercase; }
+.gallery img{ border:2px solid var(--ink); border-radius:0; }
+.media-note{ font-family:"Space Mono",monospace; }
+
+footer{ border-top:2px dashed var(--line); }
+.foot-links .btn{ border-radius:0; text-transform:uppercase; font-family:"Space Mono",monospace; }
+.foot-links .btn-solid{ background:var(--accent); border-color:var(--accent); }
+.copyright{ font-family:"Space Mono",monospace; }
+</style>
+
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <span class="name">Valeriia Pasko</span>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#beyond">Beyond Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Walldorf, Germany</div>
+        <h1>Valeriia Pasko</h1>
+        <p class="lede">Management &amp; Marketing graduate who builds brand and go-to-market strategy - and backs it with data.</p>
+        <div class="meta-row">
+          <span>🧭 Business &amp; Strategy</span>
+          <span>📣 Marketing &amp; Brand</span>
+          <span>📊 Data Analytics</span>
+          <span>🌍 EN · UK · DE · PL · RU</span>
+          <span>🎂 Born March 2000</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-solid" href="mailto:lerapasko@gmail.com">Get in touch</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/valeriia-pasko" target="_blank" rel="noopener">LinkedIn</a>
+          <!-- TODO: drop your CV PDF in /assets named Valeriia_Pasko_CV.pdf and this button works -->
+          <a class="btn btn-ghost" href="assets/Valeriia_Pasko_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+      <div>
+        <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Valeriia Pasko" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-label">About</div>
+        <h2>A business mind, marketing instincts, an analyst's eye</h2>
+        <p class="prose">
+          My background spans <strong>marketing and business consulting</strong>. I worked in digital marketing at a Google Partner
+          agency in Warsaw, and today I work independently as a <strong>business consultant</strong> - market and competitor
+          research, financial models, and business plans for international clients. What runs through all of it is a
+          fascination with <strong>how brands and products earn people's attention</strong>.
+        </p>
+        <p class="prose" style="margin-top:16px;">
+          Along the way I kept reaching for the data behind each decision - so I'm now training in
+          <strong>analytics</strong> (SQL, Python, Tableau) to pair creative thinking with real evidence. I'm
+          analytical, self-organized, curious, and happiest where the creative and the measurable meet.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOCUS - marketing first -->
+    <section id="focus">
+      <div class="wrap">
+        <div class="section-label">What I do</div>
+        <h2>Where I add value</h2>
+        <div class="focus">
+          <div class="card">
+            <h3>Business &amp; Strategy</h3>
+            <p>A Management &amp; Marketing degree plus hands-on consulting - market and competitor research, financial
+               models, business plans and project coordination. I like seeing how the whole business fits together.</p>
+            <div class="tags">
+              <span class="tag">Business Strategy</span>
+              <span class="tag">Market Research</span>
+              <span class="tag">Business Planning</span>
+              <span class="tag">Project Management</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Marketing &amp; Brand</h3>
+            <p>The creative side of marketing as much as the numbers - copywriting, influencer marketing, organizing
+               photo shoots and running creative processes for brands, alongside paid media and performance strategy.</p>
+            <div class="tags">
+              <span class="tag">Copywriting</span>
+              <span class="tag">Influencer Marketing</span>
+              <span class="tag">Photo Shoots</span>
+              <span class="tag">Creative Direction</span>
+              <span class="tag">Google Ads</span>
+              <span class="tag">Performance Strategy</span>
+            </div>
+            <p style="margin:12px 0 0; font-size:14px;"><a href="https://www.instagram.com/universal_sculpture/" target="_blank" rel="noopener">Brand work → Universal Sculpture</a></p>
+          </div>
+          <div class="card">
+            <h3>Data &amp; Analytics</h3>
+            <p>Turning messy, real-world data into decision-ready insight - cohort &amp; retention analysis, A/B testing
+               and clear visual storytelling.</p>
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">A/B Testing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE - above projects -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-label">Experience</div>
+        <h2>Work &amp; education</h2>
+
+        <div class="work-item">
+          <div class="work-when">Jun 2023 - Present</div>
+          <div>
+            <h3>Freelance Business Consultant</h3>
+            <div class="work-where">Walldorf, Germany</div>
+            <p>Market, industry and competitor research, plus financial forecasts and business plans supporting
+               investment and immigration-visa applications for international clients.</p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-when">Mar 2020 - Dec 2022</div>
+          <div>
+            <h3>Sales &amp; Digital Marketing Specialist</h3>
+            <div class="work-where">Arteria (Google Partner) · Warsaw</div>
+            <p>Analyzed Google Ads account data to identify client needs and optimize ad spend; built and sold
+               performance-driven marketing strategies.</p>
+            <p class="result"><b>Recognition:</b> Employee of the Month four consecutive months.</p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-when">Apr 2021 - Oct 2022</div>
+          <div>
+            <h3>Marketing Specialist</h3>
+            <div class="work-where"><a href="https://www.instagram.com/universal_sculpture/" target="_blank" rel="noopener">Universal Sculpture</a> · Warsaw</div>
+            <p>Developed marketing strategy, brand positioning and business cases for the studio. Owned copywriting for
+               web and social, influencer outreach, partnership development and photoshoot coordination, with product
+               analysis to support decisions.</p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-when">Jan - Aug 2026</div>
+          <div>
+            <h3>Data Analytics Course</h3>
+            <div class="work-where">IT School GoIT · expected Aug 2026</div>
+            <p>SQL · Python · Tableau · A/B Testing · Cohort &amp; Marketing Data Analysis.</p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-when">2017 - 2022</div>
+          <div>
+            <h3>Master's &amp; Bachelor's, Management &amp; Marketing</h3>
+            <div class="work-where">Kozminski University · Warsaw</div>
+            <p>Including an Erasmus semester at Universitat Autònoma de Barcelona (2019). Plus a Google Project
+               Management Professional Certificate.</p>
+          </div>
+        </div>
+
+        <p class="cv-note">This is the short version - the <a href="assets/Valeriia_Pasko_CV.pdf" target="_blank" rel="noopener">full CV (PDF)</a> has the detail.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS - below experience -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-label">Selected projects</div>
+        <h2>Analytics in practice</h2>
+
+        <div class="work-item">
+          <div class="work-when">SQL · Sheets</div>
+          <div>
+            <h3>User Retention Cohort Analysis</h3>
+            <p>SQL cohort &amp; retention modeling across acquisition channels - showing which channels actually retain users.</p>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <div class="work-when">Python</div>
+          <div>
+            <h3>Stack Overflow Developer Survey Analysis</h3>
+            <p>Python/Pandas exploratory analysis of 49K survey responses - profiling tools, work format and pay.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-label">Toolkit</div>
+        <h2>Skills &amp; languages</h2>
+        <div class="skills-grid">
+          <div>
+            <h3>Core skills</h3>
+            <div class="tags">
+              <span class="tag">Marketing Strategy</span>
+              <span class="tag">Brand Positioning</span>
+              <span class="tag">Go-to-Market Strategy</span>
+              <span class="tag">Market &amp; Competitor Analysis</span>
+              <span class="tag">Business &amp; Financial Modeling</span>
+              <span class="tag">Digital Marketing &amp; Advertising</span>
+              <span class="tag">Performance &amp; Web Analytics</span>
+              <span class="tag">A/B Testing</span>
+              <span class="tag">Copywriting &amp; Content</span>
+              <span class="tag">Project &amp; Stakeholder Management</span>
+              <span class="tag">AI Tools (ChatGPT, Claude)</span>
+              <span class="tag">SQL &amp; Python</span>
+            </div>
+            <h3 style="margin-top:20px;">Tools</h3>
+            <div class="tags">
+              <span class="tag">PostgreSQL</span><span class="tag">Tableau</span><span class="tag">Pandas</span>
+              <span class="tag">NumPy</span><span class="tag">Jupyter</span><span class="tag">Google Sheets</span>
+              <span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Google Ads</span>
+              <span class="tag">DBeaver</span><span class="tag">Git / GitHub</span>
+            </div>
+          </div>
+          <div>
+            <h3>Strengths</h3>
+            <div class="tags">
+              <span class="tag">Strong analytical thinking</span>
+              <span class="tag">Attention to detail</span>
+              <span class="tag">Autonomous &amp; self-organized</span>
+              <span class="tag">Clear communication</span>
+              <span class="tag">Problem-solving</span>
+            </div>
+            <h3 style="margin-top:20px;">Languages</h3>
+            <div class="tags">
+              <span class="tag">English - Advanced (C1)</span>
+              <span class="tag">Ukrainian - Native</span>
+              <span class="tag">German - B2</span>
+              <span class="tag">Polish - Intermediate (B1)</span>
+              <span class="tag">Spanish - Basic (A2)</span>
+              <span class="tag">Russian - Native</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND WORK -->
+    <section id="beyond">
+      <div class="wrap">
+        <div class="section-label">Beyond work</div>
+        <h2>The person behind the CV</h2>
+        <div class="beyond">
+
+          <div class="card">
+            <h3><span class="dot"></span> Co-organizing a dance event</h3>
+            <p>I was one of the main organizers of a recurring dance party - from the first idea to a room full of
+               people. Pulling an event together (planning, promotion, logistics, and the people side) is a skill that
+               carries straight into other events and teams.</p>
+            <p><a href="https://www.instagram.com/orbitraxx/?hl=en" target="_blank" rel="noopener">See the events on Instagram →</a></p>
+          </div>
+
+          <div class="card">
+            <h3><span class="dot"></span> Olympic-discipline air pistol</h3>
+            <p>I shoot <strong>Luftpistole</strong> - the Olympic precision sport - at a club here in Germany. It's
+               equal parts focus, breath control and patience: the same calm-under-pressure I bring to deadlines and
+               detailed work.</p>
+          </div>
+
+          <div class="card" style="grid-column: 1 / -1;">
+            <h3><span class="dot"></span> Teaching &amp; volunteering</h3>
+            <p>I volunteer teaching <strong>German</strong> - the language and a bit of local culture - to Ukrainian
+               refugee children, helping them find their feet here. On the side I also tutor English, helping people
+               grow more confident with the language.</p>
+          </div>
+
+          <div class="card" style="grid-column: 1 / -1;">
+            <h3><span class="dot"></span> Painting &amp; illustration</h3>
+            <p>I paint and illustrate - oils, watercolour and digital. It keeps a sharp eye for composition, colour and
+               detail, the visual sensibility that quietly carries into how I present ideas and data.</p>
+            <div class="gallery">
+              <img src="assets/paintings/p1-forest.jpg" alt="Oil painting - forest stream" />
+              <img src="assets/paintings/p5-hands.jpg" alt="Digital illustration" />
+              <img src="assets/paintings/p2-flowers.jpg" alt="Painting - garden flowers" />
+            </div>
+            <p class="media-note">Oil &amp; acrylic, and digital illustration</p>
+          </div>
+
+          <div class="card" style="grid-column: 1 / -1;">
+            <h3><span class="dot"></span> Writing &amp; poetry</h3>
+            <p>Away from work I write - poetry and short prose, mostly for myself. A quieter creative outlet that sits
+               alongside the painting.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="prose">
+        I'm open to roles in marketing and communications, and in business more broadly - I have a business background
+        and genuinely like variety. I'm based in Walldorf, Germany. If something here fits what you're looking for,
+        I'd love to hear from you.
+      </p>
+      <div class="foot-links">
+        <a class="btn btn-solid" href="mailto:lerapasko@gmail.com">lerapasko@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/valeriia-pasko" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="copyright">© 2026 Valeriia Pasko · Walldorf, Germany</div>
+    </div>
+  </footer>
+
+</body>
+</html>

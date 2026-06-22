@@ -1,0 +1,10 @@
+# Local dev / experiments — not for publishing
+serve.py
+build_*.py
+style-*.html
+preview-blue.html
+mock-blue.html
+compare.html
+__pycache__/
+*.pyc
+.DS_Store
